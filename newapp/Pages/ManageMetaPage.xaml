@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="newapp.Pages.ManageMetaPage"
+             x:Name="MetaPage"
+             Title="Add Quotes"
+             BackgroundColor="{AppThemeBinding Light=#F5F7FA, Dark=#121212}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <Label Text="Add Your Own Quote"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light=#2C3E50, Dark=White}" />
+
+            <Entry x:Name="NameEntry"
+                   Placeholder="Your name"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                   PlaceholderColor="Gray" />
+
+            <Entry x:Name="QuoteEntry"
+                   Placeholder="Motivational quote"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                   PlaceholderColor="Gray" />
+
+            <Entry x:Name="CategoryEntry"
+                   Placeholder="Category"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                   PlaceholderColor="Gray" />
+
+            <Entry x:Name="DateEntry"
+                   Placeholder="Date"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                   PlaceholderColor="Gray" />
+
+            <Button Text="Save Quote"
+                    Clicked="SaveQuote_Clicked"
+                    BackgroundColor="#27AE60"
+                    TextColor="White"
+                    CornerRadius="15" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

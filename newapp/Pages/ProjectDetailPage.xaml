@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="newapp.Pages.ProjectDetailPage"
+             Title="Saved Quotes"
+             BackgroundColor="{AppThemeBinding Light=#F5F7FA, Dark=#121212}">
+
+    <VerticalStackLayout Padding="25" Spacing="15">
+
+        <Label Text="Saved Quotes"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light=#2C3E50, Dark=White}" />
+
+        <SearchBar x:Name="QuoteSearchBar"
+                   Placeholder="Search quotes..."
+                   TextChanged="QuoteSearchBar_TextChanged" />
+
+        <CollectionView x:Name="QuotesCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5"
+                           Padding="15"
+                           CornerRadius="15"
+                           BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                           HasShadow="True">
+
+                        <Label Text="{Binding}"
+                               FontSize="18"
+                               TextColor="{AppThemeBinding Light=#34495E, Dark=White}" />
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

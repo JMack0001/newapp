@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:newapp.PageModels"
+             xmlns:models="clr-namespace:newapp.Models"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="newapp.Pages.ProjectListPage"
+             x:Name="ProjectList"
+             x:DataType="pageModels:ProjectListPageModel"
+             Title="Saved Quotes">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+                x:Name="AppearingBehavior"
+                BindingContext="{Binding Path=BindingContext, Source={x:Reference ProjectList}, x:DataType=ContentPage}"
+                EventName="Appearing"                
+                Command="{Binding AppearingCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <CollectionView
+                ItemsSource="{Binding Projects}"
+                HeightRequest="250"
+                x:Name="ProjectsCollectionView"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedProject}"
+                SelectionChangedCommand="{Binding NavigateToProjectCommand, Source={RelativeSource AncestorType={x:Type pageModels:ProjectListPageModel}}, x:DataType=pageModels:ProjectListPageModel}"
+                SelectionChangedCommandParameter="{Binding SelectedProject}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Project">
+                        <Border Background="{AppThemeBinding Light={StaticResource LightSecondaryBackground},Dark={StaticResource DarkSecondaryBackground}}">
+                            <VerticalStackLayout Padding="10">
+                                <Label Text="{Binding Name}" FontSize="24" />
+                                <Label Text="{Binding Description}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Image Source="you.png" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                <Image Source="are.png" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                <Image Source="loved.png" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+            </HorizontalStackLayout>
+
+            <Label Text="Motivational Video"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <WebView HeightRequest="220"
+                     Source="https://www.youtube.com/embed/0cwtNOq_k4w" />
+
+            <Button Text="Search Quote"
+                    Command="{Binding AddProjectCommand}"
+                    BackgroundColor="#27AE60"
+                    TextColor="White"
+                    CornerRadius="15"
+                    HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
